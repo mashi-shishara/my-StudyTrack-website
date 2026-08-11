@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyTrack | Student Task Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>📚</span>
+            <h2>StudyTrack</h2>
+        </div>
+
+        <nav>
+            <a href="#" class="nav-link active">
+                <span>🏠</span>
+                Dashboard
+            </a>
+<a href="#assignments" class="nav-link" id="assignmentsNav">
+    <span>📝</span>
+    Assignments
+</a>
+
+            <a href="#" class="nav-link">
+                <span>📚</span>
+                Subjects
+            </a>
+
+            <a href="#" class="nav-link">
+                <span>📅</span>
+                Deadlines
+            </a>
+
+            <a href="#" class="nav-link">
+                <span>📊</span>
+                Progress
+            </a>
+
+            <a href="#" class="nav-link">
+                <span>👤</span>
+                Profile
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="nav-link">
+                <span>⚙️</span>
+                Settings
+            </a>
+
+            <button class="logout-btn">
+                <span>🚪</span>
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div>
+                <h1>Good Morning, Student! 👋</h1>
+                <p>Stay organized and keep up with your studies.</p>
+            </div>
+
+            <div class="header-actions">
+
+                <button class="theme-btn" id="themeBtn">
+                    🌙
+                </button>
+
+                <div class="profile">
+                    <div class="profile-avatar">
+                        S
+                    </div>
+
+                    <div>
+                        <strong>Student</strong>
+                        <small>Undergraduate</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">📝</div>
+
+                <div>
+                    <p>Total Assignments</p>
+                    <h2 id="totalAssignments">12</h2>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+
+                <div>
+                    <p>Completed</p>
+                    <h2 id="completedAssignments">7</h2>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⏳</div>
+
+                <div>
+                    <p>Pending</p>
+                    <h2 id="pendingAssignments">5</h2>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon red">⚠️</div>
+
+                <div>
+                    <p>Overdue</p>
+                    <h2 id="overdueAssignments">2</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Dashboard Content -->
+        <section class="dashboard-grid">
+
+            <!-- Progress -->
+            <div class="dashboard-card progress-card">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Overall Progress</h3>
+                        <p>Your assignment completion progress</p>
+                    </div>
+
+                    <span class="progress-percentage">
+                        58%
+                    </span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 58%;"></div>
+                </div>
+
+                <p class="progress-text">
+                    You have completed 7 out of 12 assignments.
+                </p>
+
+            </div>
+
+
+            <!-- Quick Add -->
+            <div class="dashboard-card">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Quick Add</h3>
+                        <p>Add a new assignment</p>
+                    </div>
+                </div>
+
+                <form id="assignmentForm">
+
+                    <input
+                        type="text"
+                        id="assignmentName"
+                        placeholder="Assignment name"
+                        required
+                    >
+
+                    <select id="subject">
+                        <option value="">Select subject</option>
+                        <option value="Web Development">
+                            Web Development
+                        </option>
+                        <option value="Database Systems">
+                            Database Systems
+                        </option>
+                        <option value="HCI">
+                            Human Computer Interaction
+                        </option>
+                        <option value="Computer Graphics">
+                            Computer Graphics
+                        </option>
+                    </select>
+
+                    <input
+                        type="date"
+                        id="deadline"
+                        required
+                    >
+
+                    <button type="submit" class="primary-btn">
+                        + Add Assignment
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- Upcoming Assignments -->
+       <section class="dashboard-card assignments-card" id="assignments">
+            <div class="card-header">
+
+                <div>
+                    <h3>Upcoming Assignments</h3>
+                    <p>Don't miss your upcoming deadlines.</p>
+                </div>
+
+                <button class="view-btn">
+                    View All
+                </button>
+
+            </div>
+
+
+            <div class="assignment-list" id="assignmentList">
+
+                <div class="assignment-item">
+
+                    <div class="assignment-info">
+
+                        <div class="assignment-icon blue">
+                            💻
+                        </div>
+
+                        <div>
+                            <h4>Portfolio Website</h4>
+                            <p>Web Development</p>
+                        </div>
+
+                    </div>
+
+                    <div class="assignment-date">
+                        <span>Due</span>
+                        <strong>Aug 15, 2026</strong>
+                    </div>
+
+                    <span class="status pending">
+                        Pending
+                    </span>
+
+                </div>
+
+
+                <div class="assignment-item">
+
+                    <div class="assignment-info">
+
+                        <div class="assignment-icon purple">
+                            🗄️
+                        </div>
+
+                        <div>
+                            <h4>Database Design</h4>
+                            <p>Database Systems</p>
+                        </div>
+
+                    </div>
+
+                    <div class="assignment-date">
+                        <span>Due</span>
+                        <strong>Aug 18, 2026</strong>
+                    </div>
+
+                    <span class="status pending">
+                        Pending
+                    </span>
+
+                </div>
+
+
+                <div class="assignment-item">
+
+                    <div class="assignment-info">
+
+                        <div class="assignment-icon green">
+                            🎨
+                        </div>
+
+                        <div>
+                            <h4>UI/UX Case Study</h4>
+                            <p>Human Computer Interaction</p>
+                        </div>
+
+                    </div>
+
+                    <div class="assignment-date">
+                        <span>Due</span>
+                        <strong>Aug 22, 2026</strong>
+                    </div>
+
+                    <span class="status completed">
+                        Completed
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Subjects -->
+        <section class="dashboard-card subjects-card">
+
+            <div class="card-header">
+
+                <div>
+                    <h3>Subject Progress</h3>
+                    <p>Track your progress by subject.</p>
+                </div>
+
+            </div>
+
+
+            <div class="subject-grid">
+
+                <div class="subject-item">
+
+                    <div class="subject-top">
+                        <span>Web Development</span>
+                        <strong>75%</strong>
+                    </div>
+
+                    <div class="small-progress">
+                        <div style="width:75%;"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="subject-item">
+
+                    <div class="subject-top">
+                        <span>Database Systems</span>
+                        <strong>60%</strong>
+                    </div>
+
+                    <div class="small-progress">
+                        <div style="width:60%;"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="subject-item">
+
+                    <div class="subject-top">
+                        <span>HCI</span>
+                        <strong>85%</strong>
+                    </div>
+
+                    <div class="small-progress">
+                        <div style="width:85%;"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="subject-item">
+
+                    <div class="subject-top">
+                        <span>Computer Graphics</span>
+                        <strong>45%</strong>
+                    </div>
+
+                    <div class="small-progress">
+                        <div style="width:45%;"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+<!-- Assignments Management -->
+
+<section class="assignments-management" id="allAssignments">
+
+    <div class="page-title">
+
+        <div>
+            <h2>My Assignments</h2>
+            <p>Manage and track all your assignments.</p>
+        </div>
+
+        <button class="primary-btn" id="showAddForm">
+            + Add Assignment
+        </button>
+
+    </div>
+
+
+    <!-- Add Assignment Form -->
+
+    <div class="add-assignment-box" id="addAssignmentBox">
+
+        <h3>Add New Assignment</h3>
+
+        <form id="managementForm">
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Assignment Name</label>
+
+                    <input
+                        type="text"
+                        id="managementName"
+                        placeholder="Enter assignment name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Subject</label>
+
+                    <select id="managementSubject" required>
+
+                        <option value="">
+                            Select subject
+                        </option>
+
+                        <option value="Web Development">
+                            Web Development
+                        </option>
+
+                        <option value="Database Systems">
+                            Database Systems
+                        </option>
+
+                        <option value="Human Computer Interaction">
+                            Human Computer Interaction
+                        </option>
+
+                        <option value="Computer Graphics">
+                            Computer Graphics
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Deadline</label>
+
+                    <input
+                        type="date"
+                        id="managementDeadline"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-buttons">
+
+                <button
+                    type="submit"
+                    class="primary-btn">
+                    Add Assignment
+                </button>
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelAdd">
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 StudyTrack. Designed for students.</p>
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
